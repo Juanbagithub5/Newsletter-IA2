@@ -3,34 +3,85 @@
     "andrewNg": {
       "articulos": [
         {
-          "titulo": "El auge de los Agentes de IA en entornos de producción",
-          "resumen": "Andrew analiza cómo las arquitecturas multi-agente están superando a los prompts de un solo intento, transformando el desarrollo de software comercial.",
+          "titulo": "Agentes de IA: De prototipos de juguete a sistemas comerciales robustos",
+          "resumen": "Andrew explica cómo la industria está madurando hacia sistemas multi-agente que corrigen sus propios errores en tiempo real antes de entregar el resultado, superando la era del prompt simple.",
           "url": "https://www.deeplearning.ai/the-batch/"
         }
       ],
       "tweets": [
         {
-          "texto": "La educación en IA debe descentralizarse. No necesitamos que todos sepan entrenar un modelo desde cero, sino cómo aplicarlo a problemas locales.",
+          "texto": "El verdadero cuello de botella de la IA hoy no es el hardware, es la falta de ingenieros que entiendan cómo integrar modelos fundacionales en sistemas de software tradicionales.",
+          "url": "https://x.com/AndrewYNg"
+        },
+        {
+          "texto": "Sorprendido con las capacidades de razonamiento de los últimos modelos de código abierto. La brecha con los modelos cerrados comerciales se está reduciendo a semanas.",
           "url": "https://x.com/AndrewYNg"
         }
       ]
-    }
+    },
+    "herramientas": [
+      {
+        "nombre": "v0 by Vercel",
+        "categoria": "Desarrollo / UI",
+        "utilidad": "Generador de interfaces de usuario mediante IA generativa. Ideal para maquetar componentes web interactivos con Tailwind CSS usando lenguaje natural en segundos.",
+        "url": "https://v0.dev"
+      },
+      {
+        "nombre": "NotebookLM (Google)",
+        "categoria": "Productividad",
+        "utilidad": "Un bloc de notas potenciado con Gemini que te permite cargar documentos masivos o enlaces, y genera resúmenes automáticos, guías de estudio e incluso un podcast de audio discutiendo tus archivos.",
+        "url": "https://notebooklm.google/"
+      }
+    ]
   },
   "08 Jun - 14 Jun 2026": {
     "andrewNg": {
       "articulos": [
         {
           "titulo": "Por qué el código abierto salvará la competitividad en IA",
-          "resumen": "Un ensayo clave defendiendo los modelos abiertos frente a la presión regulatoria de las grandes corporaciones tecnológicas.",
+          "resumen": "Un ensayo clave defendiendo los modelos abiertos frente a la presión regulatoria de las grandes corporaciones tecnológicas, argumentando que democratizan la innovación global.",
           "url": "https://www.deeplearning.ai/the-batch/"
         }
       ],
       "tweets": [
         {
-          "texto": "Felicitaciones al equipo de Llama por su nueva actualización de contexto. Esto cambia las reglas del juego para desarrolladores independientes.",
+          "texto": "Felicitaciones al equipo de Meta por su nueva actualización de contexto. Esto cambia las reglas del juego para desarrolladores independientes y startups locales.",
           "url": "https://x.com/AndrewYNg"
         }
       ]
-    }
+    },
+    "herramientas": [
+      {
+        "nombre": "Cursor",
+        "categoria": "Desarrollo",
+        "utilidad": "El editor de código fork de VS Code que se ha convertido en el estándar de la industria para programar en paralelo con modelos de lenguaje avanzados, permitiendo cambios multi-archivo.",
+        "url": "https://cursor.sh"
+      }
+    ]
+  },
+  "01 Jun - 07 Jun 2026": {
+    "andrewNg": {
+      "articulos": [
+        {
+          "titulo": "El impacto de la IA en la educación: Personalización a escala",
+          "resumen": "Andrew detalla cómo los tutores basados en LLMs están logrando igualar la efectividad de un tutor humano uno a uno, resolviendo problemas históricos de acceso a la educación.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        }
+      ],
+      "tweets": [
+        {
+          "texto": "La educación en IA debe descentralizarse. No necesitamos que todos sepan entrenar un modelo desde cero, sino cómo aplicarlo a resolver problemas reales de su entorno.",
+          "url": "https://x.com/AndrewYNg"
+        }
+      ]
+    },
+    "herramientas": [
+      {
+        "nombre": "Perplexity Pro",
+        "categoria": "Investigación",
+        "utilidad": "Motor de búsqueda conversacional que indexa la web en tiempo real, cita fuentes de forma transparente y organiza la investigación en colecciones estructuradas compartibles.",
+        "url": "https://perplexity.ai"
+      }
+    ]
   }
 }
