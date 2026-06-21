@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Radar Personal de IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { aiDark: '#0B0F19', aiCard: '#1E293B', aiNeon: '#38BDF8' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-aiDark text-slate-200 font-sans antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- BARRA LATERAL: HISTORIAL DE SEMANAS -->
+    <aside class="w-full md:w-64 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 p-6 flex flex-col justify-between">
+        <div>
+            <div class="mb-8">
+                <h1 class="text-xl font-extrabold tracking-tight text-white">
+                    AI <span class="text-aiNeon">Pulse</span>
+                </h1>
+                <p class="text-slate-500 text-xs mt-1">Radar e Historial Personal</p>
+            </div>
+            
+            <nav>
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Ediciones Semanales</p>
+                <!-- Las semanas se inyectarán aquí dinámicamente -->
+                <ul id="menu-semanas" class="space-y-2 text-sm">
+                    <li class="text-slate-500 italic text-xs">Cargando historial...</li>
+                </ul>
+            </nav>
+        </div>
+        
+        <div class="pt-6 border-t border-slate-800 hidden md:block">
+            <span class="text-xs text-slate-500 font-mono">v2.0 • Powered by Gemini</span>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 px-6 py-12 max-w-4xl mx-auto w-full">
+        
+        <!-- ENCABEZADO DE LA EDICIÓN SELECCIONADA -->
+        <header class="border-b border-slate-800 pb-6 mb-8 flex justify-between items-center">
+            <h2 id="titulo-edicion" class="text-2xl font-bold text-white tracking-tight">Cargando edición...</h2>
+        </header>
+
+        <!-- SECCIÓN: ANDREW NG -->
+        <section id="andrew-ng" class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-2 h-6 bg-aiNeon rounded-full"></div>
+                <h3 class="text-xl font-bold text-white tracking-tight">El Pulso de Andrew Ng</h3>
+            </div>
+
+            <div class="bg-aiCard border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <!-- Artículos -->
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold text-aiNeon tracking-wider uppercase mb-3 flex items-center gap-2">
+                        <span>📝</span> Artículos & Ensayos Publicados
+                    </h4>
+                    <ul id="lista-articulos" class="space-y-4"></ul>
+                </div>
+
+                <hr class="border-slate-800 my-6">
+
+                <!-- Tweets -->
+                <div>
+                    <h4 class="text-xs font-semibold text-aiNeon tracking-wider uppercase mb-3 flex items-center gap-2">
+                        <span>🐦</span> Insights Clave en X (Twitter)
+                    </h4>
+                    <div id="grid-tweets" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LÓGICA DE NAVEGACIÓN ENTRE SEMANAS -->
+    <script>
+        let baseDeDatos = {};
+
+        async function inicializarRadar() {
+            try {
+                const respuesta = await fetch('data.json');
+                baseDeDatos = await respuesta.json();
+                
+                // Obtener todas las llaves del JSON (las semanas)
+                const semanasDisponibles = Object.keys(baseDeDatos);
+
+                if (semanasDisponibles.length === 0) return;
+
+                // Renderizar el menú lateral
+                const menuSemanas = document.getElementById('menu-semanas');
+                menuSemanas.innerHTML = semanasDisponibles.map((semana, index) => `
+                    <li>
+                        <button onclick="cargarSemana('${semana}')" id="btn-${semana}" class="w-full text-left px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors font-medium ${index === 0 ? 'bg-slate-800 text-aiNeon font-semibold' : ''}">
+                            📅 ${semana}
+                        </button>
+                    </li>
+                `).join('');
+
+                // Cargar la última semana guardada por defecto (la primera en el archivo)
+                cargarSemana(semanasDisponibles[0]);
+
+            } catch (error) {
+                console.error("Error cargando el radar:", error);
+                document.getElementById('titulo-edicion').innerText = "Error al cargar la base de datos.";
+            }
+        }
+
+        function cargarSemana(idSemana) {
+            const datosSemana = baseDeDatos[idSemana];
+            if (!datosSemana) return;
+
+            // Actualizar clases activas en los botones del menú lateral
+            document.querySelectorAll('#menu-semanas button').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-aiNeon', 'font-semibold');
+                btn.classList.add('text-slate-400');
+            });
+            const btnActivo = document.getElementById(`btn-${idSemana}`);
+            if (btnActivo) {
+                btnActivo.classList.add('bg-slate-800', 'text-aiNeon', 'font-semibold');
+                btnActivo.classList.remove('text-slate-400');
+            }
+
+            // Cambiar título de la edición
+            document.getElementById('titulo-edicion').innerText = `Edición Semanal: ${idSemana}`;
+
+            // Inyectar Artículos de Andrew Ng
+            const listaArticulos = document.getElementById('lista-articulos');
+            if (datosSemana.andrewNg.articulos.length > 0) {
+                listaArticulos.innerHTML = datosSemana.andrewNg.articulos.map(art => `
+                    <li class="group">
+                        <a href="${art.url}" target="_blank" class="text-slate-200 group-hover:text-aiNeon font-medium transition-colors block mb-1">
+                            ${art.titulo} →
+                        </a>
+                        <p class="text-slate-400 text-sm leading-relaxed">${art.resumen}</p>
+                    </li>
+                `).join('');
+            } else {
+                listaArticulos.innerHTML = `<li class="text-slate-500 text-sm italic">No se registraron artículos esta semana.</li>`;
+            }
+
+            // Inyectar Tweets de Andrew Ng
+            const gridTweets = document.getElementById('grid-tweets');
+            if (datosSemana.andrewNg.tweets.length > 0) {
+                gridTweets.innerHTML = datosSemana.andrewNg.tweets.map(tw => `
+                    <div class="bg-aiDark/50 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between">
+                        <p class="text-slate-300 text-sm italic mb-3 leading-relaxed">"${tw.texto}"</p>
+                        <a href="${tw.url}" target="_blank" class="text-xs text-slate-500 hover:text-aiNeon transition-colors font-mono">
+                            Ver original →
+                        </a>
+                    </div>
+                `).join('');
+            } else {
+                gridTweets.innerHTML = `<p class="text-slate-500 text-sm italic col-span-2">No se registraron tweets relevantes.</p>`;
+            }
+        }
+
+        // Arrancar la app
+        inicializarRadar();
+    </script>
+</body>
+</html>

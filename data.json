@@ -1,0 +1,36 @@
+{
+  "15 Jun - 21 Jun 2026": {
+    "andrewNg": {
+      "articulos": [
+        {
+          "titulo": "El auge de los Agentes de IA en entornos de producción",
+          "resumen": "Andrew analiza cómo las arquitecturas multi-agente están superando a los prompts de un solo intento, transformando el desarrollo de software comercial.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        }
+      ],
+      "tweets": [
+        {
+          "texto": "La educación en IA debe descentralizarse. No necesitamos que todos sepan entrenar un modelo desde cero, sino cómo aplicarlo a problemas locales.",
+          "url": "https://x.com/AndrewYNg"
+        }
+      ]
+    }
+  },
+  "08 Jun - 14 Jun 2026": {
+    "andrewNg": {
+      "articulos": [
+        {
+          "titulo": "Por qué el código abierto salvará la competitividad en IA",
+          "resumen": "Un ensayo clave defendiendo los modelos abiertos frente a la presión regulatoria de las grandes corporaciones tecnológicas.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        }
+      ],
+      "tweets": [
+        {
+          "texto": "Felicitaciones al equipo de Llama por su nueva actualización de contexto. Esto cambia las reglas del juego para desarrolladores independientes.",
+          "url": "https://x.com/AndrewYNg"
+        }
+      ]
+    }
+  }
+}
